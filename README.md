@@ -2,6 +2,8 @@
 
 `cp` that proves the copy. Every file is written, read back from the destination, and compared with the source before it gets its real name.
 
+![surecopy copies a folder and verifies it, then on a second run refuses to overwrite a file that was changed at the destination, and --check reports the difference](docs/img/demo.png)
+
 ```
 $ surecopy photos /mnt/backup
 Copied 8 files, 108.0 MB, in 0.4s (290.5 MB/s).
@@ -37,7 +39,15 @@ Left alone because something different is already there (1). Use --overwrite to 
 cargo install --git https://github.com/purvanshbhatt/surecopy
 ```
 
-Or download a build for Linux, macOS or Windows from the [releases page](https://github.com/purvanshbhatt/surecopy/releases).
+Or download a ready-made program, no Rust needed. Linux (x86-64):
+
+```bash
+curl -fsSLO https://github.com/purvanshbhatt/surecopy/releases/download/v0.1.0/surecopy-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
+tar -xzf surecopy-v0.1.0-x86_64-unknown-linux-gnu.tar.gz ./surecopy
+sudo mv surecopy /usr/local/bin/
+```
+
+macOS (Apple silicon) and Windows builds, and a `.sha256` for each, are on the [releases page](https://github.com/purvanshbhatt/surecopy/releases).
 
 ## Use
 
