@@ -1,0 +1,26 @@
+[package]
+name = "surecopy"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Purvansh Bhatt"]
+description = "cp that proves the copy: every file is read back and compared, never left half-written, never overwritten without being asked"
+repository = "https://github.com/purvanshbhatt/surecopy"
+readme = "README.md"
+keywords = ["cp", "copy", "checksum", "backup", "integrity"]
+categories = ["command-line-utilities", "filesystem"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+sha2 = "0.10"
+hex = "0.4"
+fs4 = "1"
+serde_json = "1"
+ctrlc = { version = "3", features = ["termination"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[profile.release]
+strip = true
+lto = true
